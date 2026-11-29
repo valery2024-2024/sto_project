@@ -2,13 +2,14 @@ from werkzeug.security import generate_password_hash
 
 from app.extensions import db
 from app.models import Booking, User
+from datetime import date, timedelta
 
 
 def booking_payload(**overrides):
     payload = {
         "name": "Booking User",
         "phone": "+380501112233",
-        "date": "2026-10-15",
+        "date": (date.today() + timedelta(days=1)).isoformat(),
         "comment": "Need diagnostics",
         "email": "booking@example.com",
     }
@@ -51,7 +52,7 @@ def test_booking_post_creates_booking(app, client):
         booking = Booking.query.one()
         assert booking.name == "Booking User"
         assert booking.phone == "+380501112233"
-        assert booking.date == "2026-10-15"
+        assert booking.date == (date.today() + timedelta(days=1)).isoformat()
         assert booking.comment == "Need diagnostics"
         assert booking.email == "booking@example.com"
 
