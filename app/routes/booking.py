@@ -11,6 +11,8 @@ from flask import (
 from app.extensions import db
 from app.models import Booking
 from app.utils.auth import get_current_admin
+from app.utils.booking_validation import validate_booking_data
+
 
 
 booking_bp = Blueprint("booking", __name__)
@@ -46,6 +48,12 @@ def update_booking(booking_id):
 @booking_bp.route("/booking", methods=["GET", "POST"])
 def booking():
     if request.method == 'POST':
+        errors = validate_booking_data(request.form)
+
+        if errors:
+            for message in errors.values():
+                flash(message, "danger")
+            return render_template("booking.html"), 400
         new_booking = Booking(
             name=request.form['name'],
             phone=request.form['phone'],
