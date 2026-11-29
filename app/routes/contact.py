@@ -55,7 +55,7 @@ def delete_contact(contact_id):
         flash("❌ У вас немає доступу!", "danger")
         return redirect(url_for("main.home"))
 
-    contact = ContactMessage.query.get_or_404(contact_id)
+    contact = db.get_or_404(ContactMessage, contact_id)
     try:
         db.session.delete(contact)
         db.session.commit()

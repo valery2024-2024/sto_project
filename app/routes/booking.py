@@ -24,7 +24,7 @@ def update_booking(booking_id):
         flash('У вас немає доступу!', 'danger')
         return redirect(url_for('main.home'))
 
-    booking = Booking.query.get_or_404(booking_id)
+    booking = db.get_or_404(Booking, booking_id)
     if request.method == 'POST':
         booking.name = request.form['name']
         booking.phone = request.form['phone']
@@ -80,7 +80,7 @@ def delete_booking(booking_id):
         flash('У вас немає доступу!', 'danger')
         return redirect(url_for('main.home'))
 
-    booking = Booking.query.get_or_404(booking_id)
+    booking = db.get_or_404(Booking, booking_id)
     try:
         db.session.delete(booking)
         db.session.commit()

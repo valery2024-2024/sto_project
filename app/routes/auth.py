@@ -106,7 +106,7 @@ def change_password():
         flash('Будь ласка, увійдіть у систему!', 'danger')
         return redirect(url_for('auth.login'))
 
-    user = User.query.get(session['user_id'])
+    user = db.session.get(User, session['user_id'])
     if not user:
         session.pop('user_id', None)
         session.pop('user_name', None)

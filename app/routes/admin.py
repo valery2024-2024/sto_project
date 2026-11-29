@@ -36,7 +36,7 @@ def delete_user(user_id):
         flash('❌ У вас немає доступу!', 'danger')
         return redirect(url_for('main.home'))
 
-    user = User.query.get_or_404(user_id)
+    user = db.get_or_404(User, user_id)
 
     # Захист від видалення себе
     if user.id == session['user_id']:
