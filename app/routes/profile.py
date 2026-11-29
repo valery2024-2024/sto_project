@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, render_template
 from flask_jwt_extended import get_jwt_identity, jwt_required
 
+from app.extensions import db
 from app.models import User
 
 
@@ -16,7 +17,7 @@ def profile_with_cars():
 @jwt_required()
 def api_profile():
     user_id = get_jwt_identity()
-    user = User.query.get(user_id)
+    user = db.session.get(User, user_id)
     if not user:
         return jsonify({"msg": "Користувача не знайдено"}), 404
 
