@@ -120,12 +120,12 @@ def change_password():
 
         # Перевірка старого пароля
         if not check_password_hash(user.password, current_password):
-            flash('❌ Невірний поточний пароль!', 'danger')
+            flash('Невірний поточний пароль!', 'danger')
             return redirect(url_for('auth.change_password'))
 
         # Перевірка збігу нового пароля
         if new_password != confirm_password:
-            flash('❌ Нові паролі не співпадають!', 'danger')
+            flash('Нові паролі не співпадають!', 'danger')
             return redirect(url_for('auth.change_password'))
 
         # Оновлення пароля

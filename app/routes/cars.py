@@ -43,7 +43,7 @@ def api_add_car():
     try:
         db.session.add(new_car)
         db.session.commit()
-        return jsonify({"msg": "РђРІС‚РѕРјРѕР±С–Р»СЊ РґРѕРґР°РЅРѕ СѓСЃРїС–С€РЅРѕ!"}), 201
+        return jsonify({"msg": "Автомобіль додано успішно!"}), 201
     except Exception:
         db.session.rollback()
         current_app.logger.exception("Failed to add car")

@@ -19,7 +19,7 @@ booking_bp = Blueprint("booking", __name__)
 @booking_bp.route("/booking/update/<int:booking_id>", methods=["GET", "POST"])
 def update_booking(booking_id):
     if not get_current_admin():
-        flash('вќЊ РЈ РІР°СЃ РЅРµРјР°С” РґРѕСЃС‚СѓРїСѓ!', 'danger')
+        flash('У вас немає доступу!', 'danger')
         return redirect(url_for('main.home'))
 
     booking = Booking.query.get_or_404(booking_id)
@@ -33,9 +33,9 @@ def update_booking(booking_id):
         try:
             db.session.commit()
         except Exception:
-            current_app.logger.exception("РџРѕРјРёР»РєР° РѕРЅРѕРІР»РµРЅРЅСЏ Р·Р°РїРёСЃСѓ")
+            current_app.logger.exception("Помилка оновлення запису")
             db.session.rollback()
-            flash("РќРµ РІРґР°Р»РѕСЃСЏ РѕРЅРѕРІРёС‚Рё Р·Р°РїРёСЃ. РЎРїСЂРѕР±СѓР№С‚Рµ С‰Рµ СЂР°Р·.", "danger")
+            flash("Не вдалося оновити запис. Спробуйте ще раз.", "danger")
             return redirect(url_for('admin.admin'))
         flash("Запис успішно оновлено!", "success")
         return redirect(url_for('admin.admin'))
@@ -69,7 +69,7 @@ def booking():
 @booking_bp.route("/delete_booking/<int:booking_id>", methods=["POST"])
 def delete_booking(booking_id):
     if not get_current_admin():
-        flash('❌ У вас немає доступу!', 'danger')
+        flash('У вас немає доступу!', 'danger')
         return redirect(url_for('main.home'))
 
     booking = Booking.query.get_or_404(booking_id)
